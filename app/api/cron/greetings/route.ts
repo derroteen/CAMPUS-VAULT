@@ -2,12 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { buildUnsubscribeUrl } from "@/lib/unsubscribe";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { sendEmail } from "@/lib/email";
-import { escapeHtml, renderEmailCard } from "@/lib/email-templates";
-import { SITE_URL } from "@/lib/site-config";
+import { renderGreetingEmailHtml } from "@/lib/greeting-email";
 import {
-  buildGreetingBodyHtml,
   getActiveCampaign,
-  getHeading,
   getNairobiToday,
   GREETING_CAMPAIGNS,
   GreetingCampaign,
@@ -67,13 +64,11 @@ function getEmailContent(
 ) {
   return {
     subject: campaign.subject,
-    htmlContent: renderEmailCard({
-      heading: escapeHtml(getHeading(campaign, year)),
-      bodyHtml: buildGreetingBodyHtml(campaign),
-      ctaLabel: escapeHtml(campaign.ctaLabel),
-      ctaUrl: `${SITE_URL}${campaign.ctaPath}`,
-      unsubscribeUrl: buildUnsubscribeUrl(profileId),
-    }),
+    htmlContent: renderGreetingEmailHtml(
+      campaign,
+      year,
+      buildUnsubscribeUrl(profileId)
+    ),
   };
 }
 
