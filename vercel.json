@@ -10,10 +10,6 @@
       "schedule": "0 7 * * *"
     },
     {
-      "path": "/api/cron/reengagement",
-      "schedule": "0 16 * * *"
-    },
-    {
       "path": "/api/cron/greetings",
       "schedule": "0 5 * * *"
     }
