@@ -1,17 +1,11 @@
-import { escapeHtml } from "@/lib/email-templates";
+import type { GreetingEmailContent } from "@/lib/greeting-email";
 
-export type GreetingCampaign = {
+export type GreetingCampaign = GreetingEmailContent & {
   key: string;
   month: number;
   day: number;
   windowDays: number;
   subject: string;
-  heading: string;
-  paragraphs: string[];
-  bullets?: string[];
-  closing?: string;
-  ctaLabel: string;
-  ctaPath: string;
 };
 
 export const GREETING_CAMPAIGNS: GreetingCampaign[] = [
@@ -21,17 +15,36 @@ export const GREETING_CAMPAIGNS: GreetingCampaign[] = [
     day: 1,
     windowDays: 3,
     subject: "Happy New Year! Exam-season study resources are waiting",
-    heading: "Happy New Year",
-    paragraphs: [
-      "Wishing you a strong, focused start to the year. Exams are coming up, so here is how MVCorner can help you prepare:",
+    heading: "Happy New Year {year}",
+    preheader: "Exams are coming up. Past papers, CATs and notes are ready when you are.",
+    bannerPath: "/email/new-year-banner.jpg",
+    bannerYear: 2027,
+    bannerAlt: "Happy New Year 2027 from MVCorner. Exam season is coming.",
+    headline: "Let's make {year} your best year yet.",
+    intro:
+      "Exams are around the corner, and you don't have to prepare alone. Here is what's waiting for you on MVCorner:",
+    cards: [
+      {
+        icon: "&#128218;",
+        title: "Past papers, CATs & notes",
+        text: "Organised by school and course, so you find the right file fast.",
+        accent: "blue",
+      },
+      {
+        icon: "&#9889;",
+        title: "24 hours of unlimited downloads",
+        text: "Upload 4 approved resources and download as much as you like for a full day.",
+        accent: "orange",
+      },
+      {
+        icon: "&#128269;",
+        title: "Can't find your course?",
+        text: "Request it and we'll add it for everyone.",
+        accent: "blue",
+      },
     ],
-    bullets: [
-      "Past papers, CATs and lecture notes, organised by school and course",
-      "Upload 4 approved resources and unlock unlimited downloads for 24 hours",
-      "Can't find your course? Request it and we'll add it for everyone",
-    ],
-    closing: "All the best with your revision.",
-    ctaLabel: "Browse study resources",
+    signoff: "Wishing you focus, good sleep and great results.",
+    ctaLabel: "Start revising",
     ctaPath: "/browse",
   },
   {
@@ -41,9 +54,11 @@ export const GREETING_CAMPAIGNS: GreetingCampaign[] = [
     windowDays: 2,
     subject: "Happy holidays from all of us",
     heading: "Happy holidays",
-    paragraphs: [
+    preheader: "Rest well. Your study resources will be here when you are back.",
+    headline: "Rest well, you've earned it.",
+    intro:
       "Wishing you a restful and joyful holiday season. Take a proper break. Your study resources will be here when you are back.",
-    ],
+    signoff: "Warm wishes from all of us.",
     ctaLabel: "Browse study resources",
     ctaPath: "/browse",
   },
@@ -102,19 +117,3 @@ export function getActiveCampaign(today: {
   return null;
 }
 
-export function buildGreetingBodyHtml(campaign: GreetingCampaign) {
-  const paragraphs = campaign.paragraphs
-    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-    .join("");
-  const bullets =
-    campaign.bullets && campaign.bullets.length > 0
-      ? `<ul>${campaign.bullets
-          .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
-          .join("")}</ul>`
-      : "";
-  const closing = campaign.closing
-    ? `<p>${escapeHtml(campaign.closing)}</p>`
-    : "";
-
-  return `${paragraphs}${bullets}${closing}`;
-}
